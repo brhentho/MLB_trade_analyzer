@@ -1,0 +1,208 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Skip to league overview" [ref=f1e4] [cursor=pointer]:
+        - /url: "#overview"
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]: StatSlugger
+        - navigation "League overview sections" [ref=f1e7]:
+          - link "Players" [ref=f1e8] [cursor=pointer]:
+            - /url: "#players"
+          - link "Trade ideas" [ref=f1e9] [cursor=pointer]:
+            - /url: "#trade-ideas"
+          - link "Clubs" [ref=f1e10] [cursor=pointer]:
+            - /url: "#clubs"
+      - heading "MLB overview" [level=1] [ref=f1e11]
+      - paragraph [ref=f1e12]: 2026 season · 2027 payroll outlook
+      - region "Player leaders" [ref=f1e13]:
+        - heading "Player leaders" [level=2] [ref=f1e14]
+        - paragraph [ref=f1e15]: Ranked by 2026 sWAR, StatSlugger’s estimate of wins above replacement.
+        - generic [ref=f1e16]:
+          - generic [ref=f1e17]:
+            - heading "Position players" [level=3] [ref=f1e18]
+            - generic [ref=f1e19]:
+              - generic [ref=f1e20]:
+                - paragraph [ref=f1e21]: No. 1 · CHC · CF
+                - paragraph [ref=f1e22]: Pete Crow-Armstrong
+                - paragraph [ref=f1e23]: 8.1 sWAR
+              - figure "20–80 ratings" [ref=f1e24]:
+                - img "Contact 47, Power 63, Eye 50, Speed 66, Glove 76, Arm 63" [ref=f1e25]:
+                  - generic [ref=f1e33]: CON
+                  - generic [ref=f1e34]: POW
+                  - generic [ref=f1e35]: EYE
+                  - generic [ref=f1e36]: SPD
+                  - generic [ref=f1e37]: GLV
+                  - generic [ref=f1e38]: ARM
+            - group [ref=f1e40]:
+              - generic "Ratings for Pete Crow-Armstrong" [ref=f1e41] [cursor=pointer]
+            - list "Ranked by season sWAR" [ref=f1e42]:
+              - listitem [ref=f1e43]:
+                - generic [ref=f1e44]: "1"
+                - generic [ref=f1e45]: Pete Crow-Armstrong CHC
+                - generic [ref=f1e48]: "8.1"
+              - listitem [ref=f1e49]:
+                - generic [ref=f1e50]: "2"
+                - generic [ref=f1e51]: Yordan Alvarez HOU
+                - generic [ref=f1e54]: "7.3"
+              - listitem [ref=f1e55]:
+                - generic [ref=f1e56]: "3"
+                - generic [ref=f1e57]: Elly De La Cruz CIN
+                - generic [ref=f1e60]: "6.6"
+              - listitem [ref=f1e61]:
+                - generic [ref=f1e62]: "4"
+                - generic [ref=f1e63]: Shohei Ohtani LAD
+                - generic [ref=f1e66]: "6.3"
+              - listitem [ref=f1e67]:
+                - generic [ref=f1e68]: "5"
+                - generic [ref=f1e69]: Bobby Witt Jr. KC
+                - generic [ref=f1e72]: "6.2"
+          - generic [ref=f1e73]:
+            - heading "Pitchers" [level=3] [ref=f1e74]
+            - generic [ref=f1e75]:
+              - generic [ref=f1e76]:
+                - paragraph [ref=f1e77]: No. 1 · MIL · SP
+                - paragraph [ref=f1e78]: Jacob Misiorowski
+                - paragraph [ref=f1e79]: 5.6 sWAR
+              - figure "20–80 ratings" [ref=f1e80]:
+                - img "Stuff 67, Weak contact 63, Control 59, Velocity 76, Stamina 69" [ref=f1e81]:
+                  - generic [ref=f1e89]: STF
+                  - generic [ref=f1e90]: WKC
+                  - generic [ref=f1e91]: CTL
+                  - generic [ref=f1e92]: VEL
+                  - generic [ref=f1e93]: STA
+            - group [ref=f1e95]:
+              - generic "Ratings for Jacob Misiorowski" [ref=f1e96] [cursor=pointer]
+            - list "Ranked by season sWAR" [ref=f1e97]:
+              - listitem [ref=f1e98]:
+                - generic [ref=f1e99]: "1"
+                - generic [ref=f1e100]: Jacob Misiorowski MIL
+                - generic [ref=f1e103]: "5.6"
+              - listitem [ref=f1e104]:
+                - generic [ref=f1e105]: "2"
+                - generic [ref=f1e106]: Cam Schlittler NYY
+                - generic [ref=f1e109]: "5.4"
+              - listitem [ref=f1e110]:
+                - generic [ref=f1e111]: "3"
+                - generic [ref=f1e112]: Cristopher Sánchez PHI
+                - generic [ref=f1e115]: "5.2"
+              - listitem [ref=f1e116]:
+                - generic [ref=f1e117]: "4"
+                - generic [ref=f1e118]: Chris Sale ATL
+                - generic [ref=f1e121]: "5.0"
+              - listitem [ref=f1e122]:
+                - generic [ref=f1e123]: "5"
+                - generic [ref=f1e124]: Dylan Cease TOR
+                - generic [ref=f1e127]: "4.7"
+      - region "Trade ideas" [ref=f1e128]:
+        - heading "Trade ideas" [level=2] [ref=f1e129]
+        - paragraph [ref=f1e130]: A lineup upgrade for one club. A path to playing time for the other. Model scenarios, not trade rumors.
+        - generic [ref=f1e131]:
+          - article [ref=f1e132]:
+            - paragraph [ref=f1e133]: WSH receives · 2B
+            - heading "Xavier Edwards" [level=3] [ref=f1e134]
+            - paragraph [ref=f1e135]: From MIA for Yohandy Morales
+            - generic [ref=f1e136]:
+              - generic [ref=f1e137]:
+                - term [ref=f1e138]: Batting avg. gain
+                - definition [ref=f1e139]: "+.071"
+              - generic [ref=f1e140]:
+                - term [ref=f1e141]: WSH payroll change
+                - definition [ref=f1e142]: +$2.46M
+            - paragraph [ref=f1e143]:
+              - text: "Switch-hitter:"
+              - strong [ref=f1e144]: ".280"
+              - text: in 595 PA, versus .209 in 493 PA for Nasim Nuñez at 2B.
+            - group [ref=f1e145]:
+              - generic "Return fit & payroll for Xavier Edwards" [ref=f1e146] [cursor=pointer]:
+                - text: Return fit & payroll
+                - generic [ref=f1e147]: for Xavier Edwards
+          - article [ref=f1e148]:
+            - paragraph [ref=f1e149]: DET receives · 1B
+            - heading "Jonathan Aranda" [level=3] [ref=f1e150]
+            - paragraph [ref=f1e151]: From TB for Tsung-Che Cheng
+            - generic [ref=f1e152]:
+              - generic [ref=f1e153]:
+                - term [ref=f1e154]: Batting avg. gain
+                - definition [ref=f1e155]: "+.044"
+              - generic [ref=f1e156]:
+                - term [ref=f1e157]: DET payroll change
+                - definition [ref=f1e158]: +$6.24M
+            - paragraph [ref=f1e159]:
+              - text: "Left-handed hitter:"
+              - strong [ref=f1e160]: ".274"
+              - text: in 668 PA, versus .230 in 612 PA for Spencer Torkelson at 1B.
+            - group [ref=f1e161]:
+              - generic "Return fit & payroll for Jonathan Aranda" [ref=f1e162] [cursor=pointer]:
+                - text: Return fit & payroll
+                - generic [ref=f1e163]: for Jonathan Aranda
+          - article [ref=f1e164]:
+            - paragraph [ref=f1e165]: COL receives · SS
+            - heading "Ezequiel Duran" [level=3] [ref=f1e166]
+            - paragraph [ref=f1e167]: From TEX for Sterlin Thompson
+            - generic [ref=f1e168]:
+              - generic [ref=f1e169]:
+                - term [ref=f1e170]: Batting avg. gain
+                - definition [ref=f1e171]: "+.041"
+              - generic [ref=f1e172]:
+                - term [ref=f1e173]: COL payroll change
+                - definition [ref=f1e174]: +$7.05M
+            - paragraph [ref=f1e175]:
+              - text: "Right-handed hitter:"
+              - strong [ref=f1e176]: ".260"
+              - text: in 597 PA, versus .219 in 506 PA for Ezequiel Tovar at SS.
+            - group [ref=f1e177]:
+              - generic "Return fit & payroll for Ezequiel Duran" [ref=f1e178] [cursor=pointer]:
+                - text: Return fit & payroll
+                - generic [ref=f1e179]: for Ezequiel Duran
+        - paragraph [ref=f1e180]: Batting averages are full-season totals, not platoon splits. Young returns come from the 40-man snapshot, not a ranked farm-system list. Payroll and control include estimates.
+      - region "Club leaders" [ref=f1e181]:
+        - generic [ref=f1e182]:
+          - heading "Club leaders" [level=2] [ref=f1e183]
+          - paragraph [ref=f1e184]: Top five projected payrolls for 2027, including estimated salaries.
+          - group "Rank clubs by" [ref=f1e185]:
+            - button "Team sWAR" [ref=f1e186] [cursor=pointer]
+            - button "Payroll" [pressed] [ref=f1e187] [cursor=pointer]
+        - list [ref=f1e188]:
+          - listitem [ref=f1e189]:
+            - link "1 Los Angeles Dodgers $316.1M" [ref=f1e190] [cursor=pointer]:
+              - /url: /lab/war-room?team=LAD
+              - generic [ref=f1e191]: "1"
+              - generic [ref=f1e192]: Los Angeles Dodgers
+              - generic [ref=f1e193]: $316.1M
+          - listitem [ref=f1e196]:
+            - link "2 New York Yankees $239.3M" [ref=f1e197] [cursor=pointer]:
+              - /url: /lab/war-room?team=NYY
+              - generic [ref=f1e198]: "2"
+              - generic [ref=f1e199]: New York Yankees
+              - generic [ref=f1e200]: $239.3M
+          - listitem [ref=f1e203]:
+            - link "3 Philadelphia Phillies $229.2M" [ref=f1e204] [cursor=pointer]:
+              - /url: /lab/war-room?team=PHI
+              - generic [ref=f1e205]: "3"
+              - generic [ref=f1e206]: Philadelphia Phillies
+              - generic [ref=f1e207]: $229.2M
+          - listitem [ref=f1e210]:
+            - link "4 New York Mets $216.1M" [ref=f1e211] [cursor=pointer]:
+              - /url: /lab/war-room?team=NYM
+              - generic [ref=f1e212]: "4"
+              - generic [ref=f1e213]: New York Mets
+              - generic [ref=f1e214]: $216.1M
+          - listitem [ref=f1e217]:
+            - link "5 Arizona Diamondbacks $193.8M" [ref=f1e218] [cursor=pointer]:
+              - /url: /lab/war-room?team=AZ
+              - generic [ref=f1e219]: "5"
+              - generic [ref=f1e220]: Arizona Diamondbacks
+              - generic [ref=f1e221]: $193.8M
+      - region "Explore the clubs" [ref=f1e224]:
+        - heading "Explore the clubs" [level=2] [ref=f1e225]
+        - generic [ref=f1e226]:
+          - group [ref=f1e227]:
+            - generic "American League 15 clubs" [ref=f1e228] [cursor=pointer]:
+              - text: American League
+              - generic [ref=f1e229]: 15 clubs
+          - group [ref=f1e230]:
+            - generic "National League 15 clubs" [ref=f1e231] [cursor=pointer]:
+              - text: National League
+              - generic [ref=f1e232]: 15 clubs
+  - button "Open Next.js Dev Tools" [ref=f1e238] [cursor=pointer]
+  - alert [ref=f1e242]

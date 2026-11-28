@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skip to league overview" [ref=e4] [cursor=pointer]:
+        - /url: "#overview"
+      - generic [ref=e5]:
+        - generic [ref=e6]: StatSlugger
+        - navigation "League overview sections" [ref=e7]:
+          - link "Players" [ref=e8] [cursor=pointer]:
+            - /url: "#players"
+          - link "Trade ideas" [ref=e9] [cursor=pointer]:
+            - /url: "#trade-ideas"
+          - link "Clubs" [ref=e10] [cursor=pointer]:
+            - /url: "#clubs"
+      - heading "MLB overview" [level=1] [ref=e11]
+      - status [ref=e12]:
+        - generic [ref=e13]: Loading league snapshot…
+  - alert [ref=e20]

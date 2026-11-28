@@ -18,6 +18,8 @@ See [docs/SCENARIOS.md](docs/SCENARIOS.md) for how each scenario maps to endpoin
 
 ## Three visual treatments
 
+Start at `/` for the MLB overview. Compare the top five position players and pitchers by season sWAR, or rank clubs by team sWAR or payroll. Expand either league in the club directory and choose a team to open its Diamond War Room. Switch to **Front Office** to compare players and payroll for the same working roster. Select a player in either view to open his scouting report and make a move. The standalone treatments remain available from `/lab`.
+
 All three are built on the same API and data, so you can compare them on the same tasks:
 
 - **`/lab/front-office`: front office terminal.** Dense, sortable OOTP-style grids, a payroll ledger, and a player drawer.

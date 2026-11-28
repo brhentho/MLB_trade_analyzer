@@ -18,6 +18,7 @@ Every treatment in `/lab/*` has to cover these. The API keeps all numbers determ
 | Method and path | Notes |
 |---|---|
 | `GET /api/health` | Player count, and whether AI is available |
+| `GET /api/trade-ideas` | Up to three hypothetical swaps. Compare observed full-season AVG and glove ratings against the incumbent, projected roles, estimated control for both traded players and payroll impact. Missing glove ratings are null. Uses 40-man depth, not farm rankings. |
 | `GET /api/meta` | Seasons, league constants, assumptions, rating labels |
 | `GET /api/teams` | Teams with payroll by season and team sWAR |
 | `GET /api/teams/{abbrev}/roster` | 40-man players and an evaluation: depth chart, needs, payroll, active-26 sWAR |

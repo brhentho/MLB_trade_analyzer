@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { LINEUP_ORDER, positionLabel } from "@/lib/format";
 import type { AnyPlayer, Group, Player, Team, TeamRoster } from "@/lib/types";
@@ -8,6 +10,7 @@ import { useAsync } from "@/lib/useAsync";
 import { type LabData, useLabData } from "@/lib/useLabData";
 import { ErrorState, LoadingRows } from "@/components/States";
 import { TeamPicker } from "@/components/TeamPicker";
+import { RosterComparison } from "@/components/front-office/RosterView";
 import { Diamond } from "@/components/viz/Diamond";
 import { PayrollLedger } from "@/components/viz/PayrollLedger";
 import { DetailPanel } from "./DetailPanel";
@@ -25,8 +28,6 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "shape", label: "Draw a shape" },
   { id: "trade", label: "Trade block" },
 ];
-
-const DEFAULT_TEAM = "SEA";
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -47,9 +48,9 @@ const defaultSlot = (p: AnyPlayer) => {
   return "DH";
 };
 
-export function WarRoom() {
+export function WarRoom({ team }: { team: string }) {
   const lab = useLabData();
-  const [team, setTeam] = useState(DEFAULT_TEAM);
+  const router = useRouter();
   const roster = useAsync(() => api.roster(team), [team]);
   const teamName = lab.data?.teams.find((t) => t.abbrev === team)?.name ?? team;
 
@@ -58,11 +59,11 @@ export function WarRoom() {
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
           <div className="mr-auto min-w-0">
-            <p className="text-xs text-ink-3">StatSlugger</p>
+            <Link href="/" className="text-xs text-ink-2 hover:underline">StatSlugger / MLB overview</Link>
             <h1 className="font-display text-2xl font-bold leading-none tracking-wide">Diamond war room</h1>
           </div>
           {lab.data && (
-            <TeamPicker teams={lab.data.teams} value={team} onChange={setTeam} label="Take over" id="war-room-team" />
+            <TeamPicker teams={lab.data.teams} value={team} onChange={(next) => router.push(`/lab/war-room?team=${encodeURIComponent(next)}`)} label="Take over" id="war-room-team" />
           )}
         </div>
       </header>
@@ -89,6 +90,7 @@ export function WarRoom() {
 function Room({ roster, lab }: { roster: TeamRoster; lab: LabData }) {
   const { meta, teams, archetypes, archetypeLabels } = lab;
   const sandbox = useSandbox(roster);
+  const [office, setOffice] = useState(false);
   const [armed, setArmed] = useState<AnyPlayer | null>(null);
   const [detailId, setDetailId] = useState<number | null>(null);
   const opener = useRef<Element | null>(null);
@@ -209,7 +211,25 @@ function Room({ roster, lab }: { roster: TeamRoster; lab: LabData }) {
 
   return (
     <>
-      <main className="mx-auto grid max-w-[1600px] gap-x-8 gap-y-8 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_30rem]">
+      <div role="group" aria-label="Workspace view" className="mx-auto flex max-w-[1600px] gap-1 px-4 pt-3 sm:px-6">
+        {(["Diamond", "Front Office"] as const).map((label) => {
+          const active = office === (label === "Front Office");
+          return (
+            <button key={label} type="button" aria-pressed={active} onClick={() => setOffice(label === "Front Office")}
+              className={`min-h-10 rounded px-4 text-sm font-semibold ${active ? "bg-surface-2 text-ink" : "text-ink-3 hover:text-ink"}`}>
+              {label}
+            </button>
+          );
+        })}
+      </div>
+      {office && (
+        <main className="mx-auto max-w-[1600px] space-y-4 px-4 py-5 sm:px-6">
+          <h2 className="font-display text-xl font-bold">{roster.team.name} · {sandbox.changed ? "Working roster" : "Actual roster"}</h2>
+          {sandbox.error ? <ErrorState message={sandbox.error} onRetry={sandbox.retry} /> : sandbox.busy ? <LoadingRows label="Updating roster…" rows={5} /> :
+            <RosterComparison roster={{ ...roster, evaluation: current, players: sandbox.players }} meta={meta} selectedId={detailId} onSelect={openDetail} />}
+        </main>
+      )}
+      <main className={`${office ? "hidden" : "grid"} mx-auto max-w-[1600px] gap-x-8 gap-y-8 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_30rem]`}>
         <section aria-labelledby="roster-heading" className="min-w-0 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="roster-heading" className="font-display text-xl font-bold tracking-wide">
@@ -430,6 +450,10 @@ function Room({ roster, lab }: { roster: TeamRoster; lab: LabData }) {
                   }));
                 }
                 setTab("trade");
+                setOffice(false);
+                setDetailId(null);
+                setArmed(null);
+                requestAnimationFrame(() => tabsRef.current?.querySelector<HTMLButtonElement>("#tab-trade")?.focus());
               }}
             />
           )}

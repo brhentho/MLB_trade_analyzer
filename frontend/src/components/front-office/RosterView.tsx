@@ -5,7 +5,7 @@ import { PayrollLedger } from "@/components/viz/PayrollLedger";
 import { api } from "@/lib/api";
 import { money, num } from "@/lib/format";
 import { useAsync } from "@/lib/useAsync";
-import type { Meta } from "@/lib/types";
+import type { Meta, TeamRoster } from "@/lib/types";
 import { PlayerTable } from "./PlayerTable";
 
 interface Props {
@@ -31,13 +31,17 @@ export function RosterView({ team, meta, selectedId, onSelect }: Props) {
   const roster = useAsync(() => api.roster(team), [team]);
   if (roster.status === "error") return <ErrorState message={roster.error} onRetry={roster.reload} />;
   if (!roster.data) return <LoadingRows label="Loading roster…" rows={10} />;
-  const { players, evaluation: ev, team: t } = roster.data;
+  return <RosterComparison roster={roster.data} meta={meta} selectedId={selectedId} onSelect={onSelect} />;
+}
+
+export function RosterComparison({ roster, meta, selectedId, onSelect }: Omit<Props, "team"> & { roster: TeamRoster }) {
+  const { players, evaluation: ev, team: t } = roster;
   const plan = meta.plan_season;
   const hitters = players.filter((p) => p.group === "hitter");
   const pitchers = players.filter((p) => p.group === "pitcher");
 
   return (
-    <div className={`space-y-6 transition-opacity duration-fast ease-out ${roster.status === "loading" ? "opacity-60" : ""}`}>
+    <div className="space-y-6">
       <section aria-labelledby="ledger-h" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div>
           <h2 id="ledger-h" className="mb-3 text-sm font-semibold">

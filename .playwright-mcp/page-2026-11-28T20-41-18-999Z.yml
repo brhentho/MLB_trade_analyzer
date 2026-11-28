@@ -1,0 +1,11 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: StatSlugger
+        - link "Club directory" [ref=e6] [cursor=pointer]:
+          - /url: "#clubs"
+      - heading "MLB overview" [level=1] [ref=e7]
+      - status [ref=e8]:
+        - generic [ref=e9]: Loading league snapshot…
+  - alert [ref=e16]

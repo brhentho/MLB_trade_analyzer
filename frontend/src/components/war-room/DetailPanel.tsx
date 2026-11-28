@@ -37,11 +37,11 @@ export function DetailPanel({ playerId, planSeason, statsSeason, archetypeLabels
 
   return (
     <aside
-      aria-label="Player details"
-      className="fixed inset-y-0 right-0 z-30 flex w-full max-w-[28rem] flex-col border-l border-line bg-surface"
+      aria-label="Scouting report"
+      className="fixed inset-y-0 right-0 z-30 flex w-full max-w-[28rem] flex-col border-l border-line bg-surface text-ink"
     >
       <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2">
-        <span className="text-xs text-ink-3">Player details</span>
+        <h2 className="font-display text-lg font-bold">Scouting report</h2>
         <button
           ref={closeRef}
           type="button"

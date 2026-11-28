@@ -27,6 +27,7 @@ from .schemas import (  # noqa: E402
     TradeRequest,
 )
 from .store import get_store  # noqa: E402
+from .trade_ideas import trade_ideas  # noqa: E402
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("statslugger")
@@ -121,6 +122,10 @@ def create_app() -> FastAPI:
             },
             "percentile_labels": search.PERCENTILE_LABELS,
         }
+
+    @app.get("/api/trade-ideas")
+    def homepage_trades():
+        return trade_ideas(store(), settings.cbt_threshold)
 
     @app.get("/api/teams")
     async def teams():

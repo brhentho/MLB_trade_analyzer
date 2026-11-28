@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Diamond war room · StatSlugger",
 };
 
-export default function WarRoomPage() {
-  return <WarRoom />;
+export default async function WarRoomPage({ searchParams }: { searchParams: Promise<{ team?: string | string[] }> }) {
+  const { team } = await searchParams;
+  return <WarRoom team={typeof team === "string" ? team.toUpperCase() : "SEA"} />;
 }

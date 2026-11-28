@@ -107,6 +107,14 @@ export interface Team {
   war: number;
 }
 
+export interface TradeIdea {
+  buyer: string; seller: string; slot: string; target: string; bats: string | null;
+  avg: number; pa: number; incumbent: string; incumbent_avg: number; incumbent_pa: number;
+  return_name: string; age: number; potential: number; control: number; role: string;
+  target_control: number | null; target_glove: number | null; incumbent_glove: number | null;
+  replacement: string; delta: number; buyer_before: number; seller_before: number;
+}
+
 export interface Need {
   slot: string;
   severity: "empty" | "weak";

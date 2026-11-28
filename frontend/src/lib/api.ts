@@ -14,6 +14,7 @@ import type {
   Team,
   TeamRoster,
   TradeEvaluation,
+  TradeIdea,
 } from "./types";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -57,6 +58,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 const post = <T>(path: string, body: unknown) => request<T>(path, { method: "POST", body: JSON.stringify(body) });
 
 export const api = {
+  tradeIdeas: () => request<TradeIdea[]>("/api/trade-ideas"),
   meta: () => request<Meta>("/api/meta"),
   teams: () => request<Team[]>("/api/teams"),
   roster: (team: string) => request<TeamRoster>(`/api/teams/${encodeURIComponent(team)}/roster`),
