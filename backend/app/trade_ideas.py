@@ -15,20 +15,36 @@ def trade_ideas(store: Store, threshold: float) -> list[dict]:
     candidates = []
     for buyer, chart in charts.items():
         active = {p["id"] for p in active_roster(chart)}
-        youth = [p for p in clubs[buyer] if p["id"] not in active and 0 < p["age"] <= 25
-                 and p["contract"]["control_through"] >= season + 2 and p["pot"] >= 45]
+        youth = [
+            p
+            for p in clubs[buyer]
+            if p["id"] not in active
+            and 0 < p["age"] <= 25
+            and p["contract"]["control_through"] >= season + 2
+            and p["pot"] >= 45
+        ]
         for slot, incumbent in chart["lineup"].items():
-            if (not incumbent or incumbent["war"] >= 1 or not incumbent["stats"].get("avg")
-                    or incumbent["stats"].get("pa", 0) < 150):
+            if (
+                not incumbent
+                or incumbent["war"] >= 1
+                or not incumbent["stats"].get("avg")
+                or incumbent["stats"].get("pa", 0) < 150
+            ):
                 continue
             for bat in store.players:
                 seller = bat["team"]
-                if (seller == buyer or seller not in charts or bat["position"] != slot or bat["group"] != "hitter"
-                        or bat["stats"].get("pa", 0) < 250 or bat["war"] < incumbent["war"] + 1):
+                if (
+                    seller == buyer
+                    or seller not in charts
+                    or bat["position"] != slot
+                    or bat["group"] != "hitter"
+                    or bat["stats"].get("pa", 0) < 250
+                    or bat["war"] < incumbent["war"] + 1
+                ):
                     continue
                 avg = bat["stats"].get("avg") or 0
                 gain = avg - incumbent["stats"]["avg"]
-                if gain < .025 or bat["contract"]["control_through"] < season:
+                if gain < 0.025 or bat["contract"]["control_through"] < season:
                     continue
                 for young in youth:
                     if young["age"] + 2 > bat["age"] or young["surplus"] < 0:
@@ -52,19 +68,36 @@ def trade_ideas(store: Store, threshold: float) -> list[dict]:
                     replacement = seller_chart["lineup"][slot]
                     if not replacement:
                         continue
-                    score = deal["fairness_score"] + min(gain, .12) * 100 + min(5, bat["war"] - incumbent["war"])
-                    candidates.append((score, {
-                        "buyer": buyer, "seller": seller, "slot": slot, "target": bat["name"], "bats": bat["bats"],
-                        "avg": avg, "pa": bat["stats"]["pa"], "incumbent": incumbent["name"],
-                        "incumbent_avg": incumbent["stats"]["avg"], "incumbent_pa": incumbent["stats"]["pa"],
-                        "return_name": young["name"], "age": young["age"], "potential": young["pot"],
-                        "control": young["contract"]["control_through"], "role": spot,
-                        "target_control": bat["contract"]["control_through"],
-                        "target_glove": bat["ratings"].get("glove"),
-                        "incumbent_glove": incumbent["ratings"].get("glove"),
-                        "replacement": replacement["name"] if replacement else None,
-                        "delta": delta, "buyer_before": payroll[buyer], "seller_before": payroll[seller],
-                    }))
+                    score = deal["fairness_score"] + min(gain, 0.12) * 100 + min(5, bat["war"] - incumbent["war"])
+                    candidates.append(
+                        (
+                            score,
+                            {
+                                "buyer": buyer,
+                                "seller": seller,
+                                "slot": slot,
+                                "target": bat["name"],
+                                "bats": bat["bats"],
+                                "avg": avg,
+                                "pa": bat["stats"]["pa"],
+                                "incumbent": incumbent["name"],
+                                "incumbent_avg": incumbent["stats"]["avg"],
+                                "incumbent_pa": incumbent["stats"]["pa"],
+                                "return_name": young["name"],
+                                "age": young["age"],
+                                "potential": young["pot"],
+                                "control": young["contract"]["control_through"],
+                                "role": spot,
+                                "target_control": bat["contract"]["control_through"],
+                                "target_glove": bat["ratings"].get("glove"),
+                                "incumbent_glove": incumbent["ratings"].get("glove"),
+                                "replacement": replacement["name"] if replacement else None,
+                                "delta": delta,
+                                "buyer_before": payroll[buyer],
+                                "seller_before": payroll[seller],
+                            },
+                        )
+                    )
     selected, used = [], set()
     for _, idea in sorted(candidates, key=lambda x: -x[0]):
         pair = {idea["buyer"], idea["seller"]}
