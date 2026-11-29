@@ -1,0 +1,67 @@
+{
+  "snapshot": "2026-11-01T20:11:01+00:00",
+  "model": "qwen3:8b",
+  "cap": 4.0,
+  "runs": [
+    {
+      "buyer": "WSH",
+      "seller": "MIA",
+      "target": "Xavier Edwards",
+      "return_name": "Yohandy Morales",
+      "outcome": "seller_declined",
+      "turns": [
+        {
+          "team": "MIA",
+          "action": "decline",
+          "reason": "Yohandy Morales, age 25, has 54/80 potential and projected control through 2032.",
+          "tradeoff": "Trading Xavier Edwards leaves Jared Serna covering 2B. The return, Yohandy Morales, projects to bench #2 for MIA."
+        }
+      ],
+      "cash": 0
+    },
+    {
+      "buyer": "DET",
+      "seller": "TB",
+      "target": "Jonathan Aranda",
+      "return_name": "Tsung-Che Cheng",
+      "outcome": "deal",
+      "turns": [
+        {
+          "team": "TB",
+          "action": "counter_cash",
+          "reason": "TB includes $2.24M in one-season cash. Net payroll change: +4.00M for DET, -4.00M for TB.",
+          "tradeoff": "Trading Jonathan Aranda leaves Nick Madrigal covering 1B. The return, Tsung-Che Cheng, projects to SS for TB."
+        },
+        {
+          "team": "DET",
+          "action": "accept",
+          "reason": "TB includes $2.24M in one-season cash. Net payroll change: +4.00M for DET, -4.00M for TB.",
+          "tradeoff": "Trading Jonathan Aranda leaves Nick Madrigal covering 1B. The return, Tsung-Che Cheng, projects to SS for TB."
+        }
+      ],
+      "cash": 2.24
+    },
+    {
+      "buyer": "COL",
+      "seller": "TEX",
+      "target": "Ezequiel Duran",
+      "return_name": "Sterlin Thompson",
+      "outcome": "deal",
+      "turns": [
+        {
+          "team": "TEX",
+          "action": "counter_cash",
+          "reason": "TEX includes $3.05M in one-season cash. Net payroll change: +4.00M for COL, -4.00M for TEX.",
+          "tradeoff": "Trading Ezequiel Duran leaves Corey Seager covering SS. The return, Sterlin Thompson, projects to bench #3 for TEX."
+        },
+        {
+          "team": "COL",
+          "action": "accept",
+          "reason": "Original offer adds $7.05M to COL's payroll; the simulated maximum increase is $4.00M.",
+          "tradeoff": "Trading Ezequiel Duran leaves Corey Seager covering SS. The return, Sterlin Thompson, projects to bench #3 for TEX."
+        }
+      ],
+      "cash": 3.05
+    }
+  ]
+}

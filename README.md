@@ -18,7 +18,7 @@ See [docs/SCENARIOS.md](docs/SCENARIOS.md) for how each scenario maps to endpoin
 
 ## Three visual treatments
 
-Start at `/` for the MLB overview. Compare the top five position players and pitchers by season sWAR, or rank clubs by team sWAR or payroll. Expand either league in the club directory and choose a team to open its Diamond War Room. Switch to **Front Office** to compare players and payroll for the same working roster. Select a player in either view to open his scouting report and make a move. The standalone treatments remain available from `/lab`.
+Start at `/` to discover blocked players, compare salary outliers, or scout controlled left-handed relievers under a budget. The blocked-player chart compares actual MLB plate appearances with the incumbent when both totals are available. Open a trade row for the full proposal. Rankings live at `/rankings`; the **Explore clubs** header menu opens any club’s Diamond War Room. Switch to **Front Office** for the same working roster and select a player for his scouting report. Standalone treatments remain at `/lab`.
 
 All three are built on the same API and data, so you can compare them on the same tasks:
 
@@ -85,6 +85,16 @@ docs/             DEPLOY, DATA, SCENARIOS
 ```
 
 ## Development
+
+### Simulated trade calls
+
+Expand a homepage trade to see the simulated clubs’ decisions and evidence. Plain Python runs the seller and buyer against a shared fact sheet, using local Ollama at most twice per proposal. The $4M incremental payroll limit is a scenario assumption, not actual club policy. Python checks the resulting offer against the limit.
+
+```powershell
+.\.venv\Scripts\python backend\experiments\trade_lab.py
+```
+
+Run after a roster refresh using the normal backend environment and `qwen3:8b` installed on local Ollama. Override the simulated ceiling with `--cap` (millions). The generator replaces `frontend/src/lib/trade-wire.json` only after all calls complete. Rebuild the frontend to ship the snapshot; until refreshed, calls for a mismatched snapshot are hidden. Page views do not contact Ollama or a hosted provider.
 
 ```bash
 # backend

@@ -1,0 +1,97 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Skip to league overview" [ref=f1e4] [cursor=pointer]:
+        - /url: "#overview"
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]: StatSlugger
+        - navigation "League overview sections" [ref=f1e7]:
+          - link "Rankings" [ref=f1e8] [cursor=pointer]:
+            - /url: /rankings
+          - combobox "Explore clubs" [ref=f1e9] [cursor=pointer]:
+            - option "Explore clubs" [disabled] [selected]
+            - option "Baltimore Orioles"
+            - option "Boston Red Sox"
+            - option "New York Yankees"
+            - option "Tampa Bay Rays"
+            - option "Toronto Blue Jays"
+            - option "Chicago White Sox"
+            - option "Cleveland Guardians"
+            - option "Detroit Tigers"
+            - option "Kansas City Royals"
+            - option "Minnesota Twins"
+            - option "Athletics"
+            - option "Houston Astros"
+            - option "Los Angeles Angels"
+            - option "Seattle Mariners"
+            - option "Texas Rangers"
+            - option "Atlanta Braves"
+            - option "Miami Marlins"
+            - option "New York Mets"
+            - option "Philadelphia Phillies"
+            - option "Washington Nationals"
+            - option "Chicago Cubs"
+            - option "Cincinnati Reds"
+            - option "Milwaukee Brewers"
+            - option "Pittsburgh Pirates"
+            - option "St. Louis Cardinals"
+            - option "Arizona Diamondbacks"
+            - option "Colorado Rockies"
+            - option "Los Angeles Dodgers"
+            - option "San Diego Padres"
+            - option "San Francisco Giants"
+      - heading "MLB discovery" [level=1] [ref=f1e10]
+      - paragraph [ref=f1e11]: 2026 season · 2027 payroll outlook
+      - region "Discover MLB" [ref=f1e12]:
+        - group "Discovery view" [ref=f1e13]:
+          - button "Who’s blocked?" [pressed] [ref=f1e14] [cursor=pointer]
+          - button "Find an outlier" [ref=f1e15] [cursor=pointer]
+          - button "Scout a role" [ref=f1e16] [cursor=pointer]
+        - heading "Could a change of clubs give Tsung-Che Cheng a chance to start?" [level=2] [ref=f1e17]
+        - generic [ref=f1e18]:
+          - paragraph [ref=f1e19]:
+            - strong [ref=f1e20]: Tsung-Che Cheng
+            - text: is 25 and plays shortstop for the Detroit Tigers. He bats left-handed. His speed grades 63 on the 20–80 scouting scale, above the league average of 50. He hit .256 in 44 major-league plate appearances in 2026 — too few to judge his bat.
+          - paragraph [ref=f1e21]:
+            - strong [ref=f1e22]: "The opportunity:"
+            - text: Kevin McGonigle starts ahead of him for the Detroit Tigers. In a hypothetical trade for Jonathan Aranda, the model puts him in the starting lineup at shortstop for the Tampa Bay Rays, with team control estimated through 2031.
+        - figure "Playing time in 2026 · MLB plate appearances" [ref=f1e23]:
+          - generic [ref=f1e25]:
+            - generic [ref=f1e26]: Tsung-Che Cheng
+            - strong [ref=f1e29]: "44"
+          - generic [ref=f1e30]:
+            - generic [ref=f1e31]: Kevin McGonigle
+            - strong [ref=f1e34]: "707"
+        - group [ref=f1e35]:
+          - generic "Compare depth charts" [ref=f1e36] [cursor=pointer]
+      - region "Trade ideas" [ref=f1e37]:
+        - heading "Trade ideas" [level=2] [ref=f1e38]
+        - paragraph [ref=f1e39]: Compare lineup fit, playing time and payroll for both clubs. Model scenarios, not trade rumors.
+        - generic [ref=f1e40]:
+          - group [ref=f1e41]:
+            - generic "Xavier Edwards → WSH Yohandy Morales → MIA +$2.46M WSH payroll" [ref=f1e42] [cursor=pointer]:
+              - generic [ref=f1e43]:
+                - generic [ref=f1e44]: Xavier Edwards → WSH
+                - generic [ref=f1e46]: Yohandy Morales → MIA
+                - generic [ref=f1e47]:
+                  - generic [ref=f1e48]: +$2.46M
+                  - generic [ref=f1e49]: WSH payroll
+          - group [ref=f1e50]:
+            - generic "Jonathan Aranda → DET Tsung-Che Cheng → TB +$6.24M DET payroll" [ref=f1e51] [cursor=pointer]:
+              - generic [ref=f1e52]:
+                - generic [ref=f1e53]: Jonathan Aranda → DET
+                - generic [ref=f1e55]: Tsung-Che Cheng → TB
+                - generic [ref=f1e56]:
+                  - generic [ref=f1e57]: +$6.24M
+                  - generic [ref=f1e58]: DET payroll
+          - group [ref=f1e59]:
+            - generic "Ezequiel Duran → COL Sterlin Thompson → TEX +$7.05M COL payroll" [ref=f1e60] [cursor=pointer]:
+              - generic [ref=f1e61]:
+                - generic [ref=f1e62]: Ezequiel Duran → COL
+                - generic [ref=f1e64]: Sterlin Thompson → TEX
+                - generic [ref=f1e65]:
+                  - generic [ref=f1e66]: +$7.05M
+                  - generic [ref=f1e67]: COL payroll
+        - paragraph [ref=f1e68]: AVG uses full-season stats, not platoon splits. Young players come from 40-man rosters, not farm rankings.
+  - button "Open Next.js Dev Tools" [ref=f1e74] [cursor=pointer]
+  - alert [ref=f1e78]: MLB overview · StatSlugger

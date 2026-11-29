@@ -7,6 +7,8 @@ import { money, num, positionLabel, ratingKeys, RATING_LABELS } from "@/lib/form
 import { Fingerprint } from "./viz/Fingerprint";
 import { TradeIdeas } from "./TradeIdeas";
 import { TeamMark } from "./TeamMark";
+import { Discovery } from "./Discovery";
+import { useRouter } from "next/navigation";
 import { useAsync } from "@/lib/useAsync";
 import { ErrorState, LoadingRows } from "./States";
 
@@ -62,7 +64,8 @@ function PlayerLeaders({ season }: { season: number }) {
   );
 }
 
-export function LeagueOverview() {
+export function LeagueOverview({ rankings = false }: { rankings?: boolean }) {
+  const router = useRouter();
   const { data, error, status, reload } = useAsync(() => Promise.all([api.meta(), api.teams()]), []);
   const [metric, setMetric] = useState<"war" | "payroll_now">("war");
   const [meta, teams] = data ?? [null, []];
@@ -74,16 +77,22 @@ export function LeagueOverview() {
         <header className="flex flex-wrap items-center justify-between gap-x-4 border-b border-line py-2">
           <span className="font-display text-xl font-bold">StatSlugger</span>
           <nav aria-label="League overview sections" className="flex flex-wrap gap-x-4 text-sm text-ink-2">
-            {[["#players","Players"], ["#trade-ideas","Trade ideas"], ["#clubs","Clubs"]].map(([href, label]) =>
-              <a key={href} href={href} className="inline-flex min-h-11 items-center hover:text-ink hover:underline">{label}</a>)}
+            <Link href={rankings ? "/" : "/rankings"} className="inline-flex min-h-11 items-center hover:text-ink hover:underline">{rankings ? "Discover" : "Rankings"}</Link>
+            <select aria-label="Explore clubs" value="" disabled={!teams.length} onChange={e => router.push(clubUrl(e.target.value))}
+              className="min-h-11 max-w-40 cursor-pointer rounded bg-bg text-sm font-semibold text-ink">
+              <option value="" disabled>Explore clubs</option>
+              {["AL","NL"].flatMap(l => ["East","Central","West"].map(d => <optgroup label={`${l} ${d}`} key={`${l}-${d}`}>
+                {teams.filter(t=>t.division===`${l} ${d}`).map(t=><option key={t.id} value={t.abbrev}>{t.name}</option>)}
+              </optgroup>))}
+            </select>
           </nav>
         </header>
-        <h1 id="overview" tabIndex={-1} className="mt-8 scroll-mt-4 font-display text-5xl font-bold">MLB overview</h1>
+        <h1 id="overview" tabIndex={-1} className="mt-8 scroll-mt-4 font-display text-5xl font-bold">{rankings ? "MLB rankings" : "MLB discovery"}</h1>
         {status === "error" ? <ErrorState message={error} onRetry={reload} /> : !meta ? <LoadingRows label="Loading league snapshot…" rows={6} /> : (
           <>
             <p className="mt-2 text-sm text-ink-2">{meta.stats_season} season · {meta.plan_season} payroll outlook</p>
+            {!rankings ? <HomeDiscovery meta={meta} teams={teams}/> : <>
             <PlayerLeaders season={meta.stats_season} />
-            <TradeIdeas teams={teams} season={meta.plan_season} statsSeason={meta.stats_season} tax={meta.assumptions.cbt_threshold_m} />
             <section aria-labelledby="leaders" className="my-8 grid gap-5 rounded-lg border border-line bg-surface p-5 md:grid-cols-[1fr_2fr]">
               <div>
                 <h2 id="leaders" className="font-display text-3xl font-bold">Club leaders</h2>
@@ -107,25 +116,15 @@ export function LeagueOverview() {
                 </li>)}
               </ol>
             </section>
-            <section id="clubs" aria-labelledby="club-title" className="scroll-mt-4">
-              <h2 id="club-title" className="font-display text-3xl font-bold">Explore the clubs</h2>
-              <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
-              {(["AL", "NL"] as const).map(league => <details key={league} className="rounded border border-line bg-surface">
-                <summary className="cursor-pointer px-4 py-3 text-sm font-semibold hover:bg-surface-2">{league === "AL" ? "American" : "National"} League <span className="ml-2 font-normal text-ink-3">{teams.filter(t => t.league === league).length} clubs</span></summary>
-                <div className="grid gap-x-3 gap-y-2 border-t border-line px-4 pb-3 sm:grid-cols-3">
-                  {["East", "Central", "West"].map(division => <div key={division}>
-                    <h3 className="my-2 text-xs font-semibold uppercase tracking-wide text-ink-3">{division}</h3>
-                    {teams.filter(t => t.division === `${league} ${division}`).sort((a,b) => a.name.localeCompare(b.name)).map(t => (
-                      <Link key={t.id} href={clubUrl(t.abbrev)} className="flex min-h-10 items-center gap-2 text-sm hover:text-accent hover:underline"><TeamMark id={t.id} size={18}/>{t.name}</Link>
-                    ))}
-                  </div>)}
-                </div>
-              </details>)}
-              </div>
-            </section>
+            </>}
           </>
         )}
       </div>
     </main>
   );
+}
+
+function HomeDiscovery({ meta, teams }: { meta: Awaited<ReturnType<typeof api.meta>>; teams: Awaited<ReturnType<typeof api.teams>> }) {
+  const ideas = useAsync(api.tradeIdeas, []);
+  return <><Discovery meta={meta} teams={teams} ideas={ideas}/><TradeIdeas teams={teams} ideas={ideas} season={meta.plan_season} statsSeason={meta.stats_season} tax={meta.assumptions.cbt_threshold_m} snapshot={meta.generated_at}/></>;
 }
